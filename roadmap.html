@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خارطة الطريق | من الصفر للاحتراف في UI/UX</title>
+    <meta name="description" content="خارطة طريق شاملة لتعلم تصميم UI/UX من المبتدئ للمحترف">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --card-border: rgba(255, 255, 255, 0.6);
+            --text-dark: #1a202c;
+            --text-medium: #4a5568;
+            --text-light: #718096;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --accent: #f472b6;
+            --filter-border: #e2e8f0;
+            --blob1: #c4b5fd;
+            --blob2: #fbcfe8;
+        }
+        .dark {
+            --bg-gradient: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            --card-bg: rgba(30, 30, 50, 0.8);
+            --card-border: rgba(60, 60, 90, 0.5);
+            --text-dark: #e2e8f0;
+            --text-medium: #a0aec0;
+            --text-light: #718096;
+            --filter-border: rgba(60, 60, 90, 0.6);
+            --blob1: rgba(139, 92, 246, 0.3);
+            --blob2: rgba(244, 114, 182, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--bg-gradient); color: var(--text-dark);
+            min-height: 100vh; background-attachment: fixed;
+            transition: background 0.4s ease, color 0.3s ease;
+        }
+        .blob { position: fixed; z-index: -1; filter: blur(80px); opacity: 0.4; pointer-events: none; }
+        .blob-1 { top: -5%; right: -5%; width: 350px; height: 350px; background: var(--blob1); border-radius: 50%; }
+        .blob-2 { bottom: -5%; left: -5%; width: 400px; height: 400px; background: var(--blob2); border-radius: 50%; }
+
+        .theme-toggle {
+            position: fixed; top: 16px; left: 16px; z-index: 300;
+            width: 42px; height: 42px; border-radius: 50%;
+            border: 1px solid var(--filter-border); background: var(--card-bg);
+            backdrop-filter: blur(10px); cursor: pointer; font-size: 1.2rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .theme-toggle:hover { transform: scale(1.1); }
+
+        .back-link {
+            position: fixed; top: 16px; right: 16px; z-index: 300;
+            padding: 10px 20px; border-radius: 30px;
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            border: 1px solid var(--filter-border); color: var(--text-medium);
+            text-decoration: none; font-size: 0.9rem; font-weight: 600;
+            transition: all 0.3s ease; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .back-link:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+
+        .hero {
+            text-align: center; padding: 80px 20px 40px;
+        }
+        .hero h1 {
+            font-size: 2.8rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 12px;
+        }
+        .hero p { font-size: 1.1rem; color: var(--text-light); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+        .roadmap-container {
+            max-width: 800px; margin: 0 auto; padding: 0 20px 60px; position: relative;
+        }
+        .timeline-line {
+            position: absolute; right: 50%; top: 0; bottom: 0; width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            transform: translateX(50%); border-radius: 3px;
+        }
+        .stage {
+            position: relative; margin-bottom: 50px; padding: 0 50px;
+        }
+        .stage:nth-child(odd) { text-align: right; margin-left: 50%; }
+        .stage:nth-child(even) { text-align: left; margin-right: 50%; }
+        .stage-dot {
+            position: absolute; top: 20px; width: 20px; height: 20px;
+            border-radius: 50%; border: 3px solid white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15); z-index: 2;
+        }
+        .stage:nth-child(odd) .stage-dot { left: -10px; }
+        .stage:nth-child(even) .stage-dot { right: -10px; }
+        .stage-card {
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border); border-radius: 16px;
+            padding: 24px; transition: all 0.3s ease;
+            opacity: 0; transform: translateY(20px);
+            animation: fadeUp 0.5s ease forwards;
+        }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+        .stage-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(139,92,246,0.12); }
+        .stage-num { font-size: 0.75rem; font-weight: 700; color: white; padding: 3px 12px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
+        .stage-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
+        .stage-duration { font-size: 0.8rem; color: var(--text-light); margin-bottom: 10px; }
+        .stage-list { list-style: none; text-align: right; }
+        .stage-list li { font-size: 0.88rem; color: var(--text-medium); padding: 5px 0; line-height: 1.6; }
+        .stage-list li::before { content: '▸ '; color: var(--primary); font-weight: 700; }
+
+        .coming-soon {
+            text-align: center; padding: 60px 20px;
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border); border-radius: 20px;
+            max-width: 600px; margin: 0 auto 40px;
+        }
+        .coming-soon .emoji { font-size: 3rem; margin-bottom: 15px; }
+        .coming-soon h2 { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+        .coming-soon p { font-size: 1rem; color: var(--text-light); line-height: 1.7; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .timeline-line { right: 20px; transform: none; }
+            .stage { margin-left: 0 !important; margin-right: 0 !important; padding: 0 0 0 45px; text-align: right !important; }
+            .stage-dot { right: 11px !important; left: auto !important; }
+            .stage:nth-child(odd) { text-align: right; margin-left: 0; }
+        }
+        @media (max-width: 480px) {
+            .hero { padding: 60px 14px 30px; }
+            .hero h1 { font-size: 1.6rem; }
+            .stage-card { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <a href="design-library.html" class="back-link">→ العودة للمكتبة</a>
+
+    <header class="hero">
+        <h1>🗺️ خارطة الطريق</h1>
+        <p>رحلتك من الصفر المطلق إلى الاحتراف في تصميم UI/UX — خطوة بخطوة</p>
+    </header>
+
+    <div class="roadmap-container">
+        <div class="timeline-line"></div>
+
+        <div class="stage" style="animation-delay: 0.1s">
+            <div class="stage-dot" style="background: #10b981;"></div>
+            <div class="stage-card" style="animation-delay: 0.1s">
+                <span class="stage-num" style="background: #10b981;">المرحلة 1</span>
+                <h3 class="stage-title">🌱 الأساسيات والاكتشاف</h3>
+                <p class="stage-duration">⏱️ 2-4 أسابيع</p>
+                <ul class="stage-list">
+                    <li>افهم الفرق بين UI و UX</li>
+                    <li>تعرّف على مبادئ التصميم الأساسية</li>
+                    <li>حمّل Figma وتعلّم الأدوات الأساسية</li>
+                    <li>شاهد 5 فيديوهات تعريفية عن المجال</li>
+                    <li>صمم شاشة بسيطة (Login Screen)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="stage" style="animation-delay: 0.2s">
+            <div class="stage-dot" style="background: #06b6d4;"></div>
+            <div class="stage-card" style="animation-delay: 0.2s">
+                <span class="stage-num" style="background: #06b6d4;">المرحلة 2</span>
+                <h3 class="stage-title">📐 المبادئ والقواعد</h3>
+                <p class="stage-duration">⏱️ 3-6 أسابيع</p>
+                <ul class="stage-list">
+                    <li>ادرس قوانين UX (Laws of UX)</li>
+                    <li>تعلّم التسلسل البصري والـ Grid Systems</li>
+                    <li>افهم نظرية الألوان وقاعدة 60-30-10</li>
+                    <li>تعلّم Typography والمزاوجة بين الخطوط</li>
+                    <li>أعد تصميم 3 تطبيقات مشهورة</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="stage" style="animation-delay: 0.3s">
+            <div class="stage-dot" style="background: #f59e0b;"></div>
+            <div class="stage-card" style="animation-delay: 0.3s">
+                <span class="stage-num" style="background: #f59e0b;">المرحلة 3</span>
+                <h3 class="stage-title">🎨 التصميم التطبيقي</h3>
+                <p class="stage-duration">⏱️ 1-2 شهر</p>
+                <ul class="stage-list">
+                    <li>صمم تطبيق كامل من الصفر (5+ شاشات)</li>
+                    <li>تعلّم Wireframing و Prototyping</li>
+                    <li>استخدم Components و Auto Layout في Figma</li>
+                    <li>ابنِ Design System بسيط</li>
+                    <li>تعلّم التصميم المتجاوب (Responsive)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="stage" style="animation-delay: 0.4s">
+            <div class="stage-dot" style="background: #ef4444;"></div>
+            <div class="stage-card" style="animation-delay: 0.4s">
+                <span class="stage-num" style="background: #ef4444;">المرحلة 4</span>
+                <h3 class="stage-title">🔬 UX Research والاختبار</h3>
+                <p class="stage-duration">⏱️ 1-2 شهر</p>
+                <ul class="stage-list">
+                    <li>تعلّم User Research Methods</li>
+                    <li>أنشئ User Personas و User Journey Maps</li>
+                    <li>اختبر تصاميمك مع مستخدمين حقيقيين</li>
+                    <li>استخدم Maze أو Hotjar للتحليل</li>
+                    <li>وثّق اكتشافاتك في Case Studies</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="stage" style="animation-delay: 0.5s">
+            <div class="stage-dot" style="background: #8b5cf6;"></div>
+            <div class="stage-card" style="animation-delay: 0.5s">
+                <span class="stage-num" style="background: #8b5cf6;">المرحلة 5</span>
+                <h3 class="stage-title">💼 البورتفوليو والعمل</h3>
+                <p class="stage-duration">⏱️ مستمر</p>
+                <ul class="stage-list">
+                    <li>ابنِ معرض أعمال قوي (3-5 مشاريع)</li>
+                    <li>اكتب Case Studies مفصلة</li>
+                    <li>انضم لمجتمعات التصميم وشارك أعمالك</li>
+                    <li>تقدّم لوظائف أو ابدأ العمل الحر</li>
+                    <li>استمر في التعلم والتطور دائماً</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="coming-soon">
+        <div class="emoji">🚧</div>
+        <h2>محتوى إضافي قادم قريباً!</h2>
+        <p>سيتم إضافة تفاصيل أكثر لكل مرحلة، مع موارد محددة وتمارين عملية ومشاريع تطبيقية.</p>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('designlib-theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggle.textContent = '☀️';
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('designlib-theme', isDark ? 'dark' : 'light');
+        });
+    </script>
+</body>
+</html>

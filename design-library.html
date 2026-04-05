@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة المصمم | الدليل الشامل للـ UI/UX</title>
+    <meta name="description" content="مرجعك الشامل لكل ما تحتاجه في عالم تصميم واجهة وتجربة المستخدم - من المبتدئ للمحترف">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --bg-solid: #f7f7f8;
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --card-border: rgba(255, 255, 255, 0.6);
+            --card-hover-shadow: rgba(139, 92, 246, 0.12);
+            --text-dark: #1a202c;
+            --text-medium: #4a5568;
+            --text-light: #718096;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --accent: #f472b6;
+            --accent2: #06b6d4;
+            --advanced-bg: #fee2e2;
+            --advanced-text: #ef4444;
+            --search-bg: rgba(255,255,255,0.85);
+            --filter-bg: white;
+            --filter-border: #e2e8f0;
+            --filters-wrapper-bg: rgba(253, 251, 251, 0.9);
+            --footer-bg: rgba(255,255,255,0.8);
+            --footer-border: #e2e8f0;
+            --fav-badge: #ef4444;
+            --tip-bg: linear-gradient(135deg, #ede9fe, #fce7f3);
+            --tip-border: #c4b5fd;
+            --tip-text: #5b21b6;
+            --top5-bg: rgba(255, 251, 235, 0.8);
+            --top5-border: #facc15;
+            --blob1: #c4b5fd;
+            --blob2: #fbcfe8;
+            --faq-bg: rgba(255,255,255,0.6);
+            --faq-border: #e2e8f0;
+            --level-beginner: #10b981;
+            --level-intermediate: #f59e0b;
+            --level-advanced: #ef4444;
+            --level-expert: #8b5cf6;
+            --secret-bg: linear-gradient(135deg, #fef3c7, #fde68a);
+            --secret-border: #fbbf24;
+            --secret-text: #92400e;
+            --intro-bg: rgba(255,255,255,0.5);
+        }
+
+        .dark {
+            --bg-gradient: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            --bg-solid: #12121f;
+            --card-bg: rgba(30, 30, 50, 0.8);
+            --card-border: rgba(60, 60, 90, 0.5);
+            --card-hover-shadow: rgba(139, 92, 246, 0.25);
+            --text-dark: #e2e8f0;
+            --text-medium: #a0aec0;
+            --text-light: #718096;
+            --search-bg: rgba(30, 30, 50, 0.85);
+            --filter-bg: rgba(30, 30, 50, 0.9);
+            --filter-border: rgba(60, 60, 90, 0.6);
+            --filters-wrapper-bg: rgba(15, 15, 26, 0.92);
+            --footer-bg: rgba(20, 20, 35, 0.9);
+            --footer-border: rgba(60, 60, 90, 0.5);
+            --advanced-bg: rgba(239, 68, 68, 0.15);
+            --tip-bg: linear-gradient(135deg, rgba(91, 33, 182, 0.15), rgba(236, 72, 153, 0.1));
+            --tip-border: rgba(139, 92, 246, 0.3);
+            --tip-text: #c4b5fd;
+            --top5-bg: rgba(255, 251, 235, 0.08);
+            --top5-border: #ca8a04;
+            --blob1: rgba(139, 92, 246, 0.3);
+            --blob2: rgba(244, 114, 182, 0.2);
+            --faq-bg: rgba(30, 30, 50, 0.6);
+            --faq-border: rgba(60, 60, 90, 0.5);
+            --secret-bg: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.08));
+            --secret-border: rgba(251, 191, 36, 0.3);
+            --secret-text: #fcd34d;
+            --intro-bg: rgba(30, 30, 50, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-attachment: fixed;
+            transition: background 0.4s ease, color 0.3s ease;
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        .loading-screen {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #8b5cf6, #f472b6);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loading-logo { font-size: 3rem; margin-bottom: 20px; animation: loadingBounce 1s ease infinite; }
+        @keyframes loadingBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .loading-text { color: white; font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; }
+        .loading-bar-wrap { width: 200px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 4px; overflow: hidden; }
+        .loading-bar { height: 100%; width: 0%; background: white; border-radius: 4px; animation: loadBar 1.5s ease forwards; }
+        @keyframes loadBar { to { width: 100%; } }
+
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            position: fixed; top: 16px; left: 16px; z-index: 300;
+            width: 42px; height: 42px; border-radius: 50%;
+            border: 1px solid var(--filter-border);
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            cursor: pointer; font-size: 1.2rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .theme-toggle:hover { transform: scale(1.1); box-shadow: 0 4px 15px rgba(0,0,0,0.12); }
+
+        /* ===== HERO ===== */
+        .hero { text-align: center; padding: 70px 20px 20px; position: relative; }
+        .hero h1 {
+            font-size: 3.2rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 12px; line-height: 1.3;
+        }
+        .hero p { font-size: 1.15rem; color: var(--text-light); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+        /* ===== INTRO SECTION ===== */
+        .intro-section {
+            max-width: 900px; margin: 30px auto 0; padding: 0 20px;
+        }
+        .intro-card {
+            background: var(--intro-bg); backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border); border-radius: 20px;
+            padding: 35px 30px; text-align: center;
+        }
+        .intro-card h2 {
+            font-size: 1.6rem; font-weight: 800; color: var(--text-dark); margin-bottom: 12px;
+        }
+        .intro-card h2 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .intro-card .intro-desc {
+            font-size: 1rem; color: var(--text-medium); line-height: 1.9; max-width: 700px; margin: 0 auto 20px;
+        }
+        .intro-pillars {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px; margin-top: 20px;
+        }
+        .pillar {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 14px; padding: 18px 14px; text-align: center;
+            transition: all 0.3s ease;
+        }
+        .pillar:hover { transform: translateY(-3px); box-shadow: 0 8px 25px var(--card-hover-shadow); }
+        .pillar-icon { font-size: 2rem; margin-bottom: 8px; }
+        .pillar-title { font-size: 0.95rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+        .pillar-desc { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+
+        /* ===== SKILL LEVELS ===== */
+        .levels-section {
+            max-width: 900px; margin: 30px auto 0; padding: 0 20px;
+        }
+        .levels-title {
+            text-align: center; font-size: 1.4rem; font-weight: 800; color: var(--text-dark); margin-bottom: 18px;
+        }
+        .levels-title span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .levels-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
+        }
+        .level-card {
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border); border-radius: 16px;
+            padding: 22px 18px; text-align: center;
+            transition: all 0.35s ease; position: relative; overflow: hidden;
+            cursor: pointer;
+        }
+        .level-card::before {
+            content: ''; position: absolute; top: 0; right: 0; left: 0; height: 4px;
+        }
+        .level-card.beginner::before { background: var(--level-beginner); }
+        .level-card.intermediate::before { background: var(--level-intermediate); }
+        .level-card.advanced::before { background: var(--level-advanced); }
+        .level-card.expert::before { background: var(--level-expert); }
+        .level-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px var(--card-hover-shadow); }
+        .level-emoji { font-size: 2.2rem; margin-bottom: 10px; }
+        .level-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+        .level-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; margin-bottom: 12px; }
+        .level-items { list-style: none; text-align: right; }
+        .level-items li {
+            font-size: 0.82rem; color: var(--text-medium); padding: 4px 0;
+            border-bottom: 1px dashed var(--filter-border);
+        }
+        .level-items li:last-child { border: none; }
+        .level-items li::before { content: '✦ '; color: var(--primary); font-size: 0.7rem; }
+
+        /* ===== DESIGN SECRETS ===== */
+        .secrets-section {
+            max-width: 900px; margin: 30px auto 0; padding: 0 20px;
+        }
+        .secrets-title {
+            text-align: center; font-size: 1.4rem; font-weight: 800; color: var(--text-dark); margin-bottom: 18px;
+        }
+        .secrets-title span {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .secrets-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;
+        }
+        .secret-card {
+            background: var(--secret-bg); border: 1px solid var(--secret-border);
+            border-radius: 16px; padding: 20px; transition: all 0.3s ease;
+        }
+        .secret-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(251,191,36,0.15); }
+        .secret-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; border-radius: 50%;
+            background: rgba(251,191,36,0.3); color: var(--secret-text);
+            font-size: 0.8rem; font-weight: 800; margin-bottom: 10px;
+        }
+        .secret-name { font-size: 1rem; font-weight: 700; color: var(--secret-text); margin-bottom: 6px; }
+        .secret-desc { font-size: 0.88rem; color: var(--text-medium); line-height: 1.7; }
+        .secret-example {
+            margin-top: 10px; padding: 10px; border-radius: 10px;
+            background: rgba(255,255,255,0.4); font-size: 0.82rem;
+            color: var(--text-medium); line-height: 1.6;
+        }
+        .dark .secret-example { background: rgba(0,0,0,0.2); }
+
+        /* ===== SEARCH KEYWORDS SECTION ===== */
+        .keywords-section {
+            max-width: 900px; margin: 30px auto 0; padding: 0 20px;
+        }
+        .keywords-card {
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border); border-radius: 16px;
+            padding: 25px; text-align: center;
+        }
+        .keywords-card h3 {
+            font-size: 1.2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px;
+        }
+        .keywords-card .kw-subtitle {
+            font-size: 0.9rem; color: var(--text-light); margin-bottom: 16px; line-height: 1.6;
+        }
+        .keywords-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .kw-tag {
+            display: inline-block; padding: 6px 14px; border-radius: 20px;
+            font-size: 0.82rem; font-weight: 500; cursor: pointer;
+            transition: all 0.3s ease; border: 1px solid var(--filter-border);
+            background: var(--filter-bg); color: var(--text-medium);
+            text-decoration: none;
+        }
+        .kw-tag:hover {
+            background: var(--primary); color: white; border-color: var(--primary);
+            transform: translateY(-2px); box-shadow: 0 4px 12px rgba(139,92,246,0.2);
+        }
+        .kw-tag.ai-tool {
+            border-color: var(--accent); background: rgba(244,114,182,0.08);
+        }
+        .kw-tag.ai-tool:hover {
+            background: var(--accent); border-color: var(--accent);
+        }
+
+        /* ===== ROADMAP BUTTON ===== */
+        .roadmap-btn-wrap {
+            text-align: center; margin: 30px auto 0; padding: 0 20px;
+        }
+        .roadmap-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 14px 32px; border-radius: 50px; font-size: 1.05rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white; text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(139,92,246,0.3);
+            font-family: 'Tajawal', sans-serif;
+        }
+        .roadmap-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 30px rgba(139,92,246,0.4);
+        }
+        .roadmap-btn .arrow { transition: transform 0.3s ease; }
+        .roadmap-btn:hover .arrow { transform: translateX(-4px); }
+
+        /* ===== DAILY TIP ===== */
+        .daily-tip {
+            max-width: 650px; margin: 20px auto 0; padding: 16px 20px;
+            background: var(--tip-bg); border: 1px solid var(--tip-border);
+            border-radius: 14px; display: flex; align-items: flex-start; gap: 12px;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .daily-tip:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,92,246,0.1); }
+        .daily-tip .tip-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .daily-tip .tip-content { flex: 1; }
+        .daily-tip .tip-label { font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .daily-tip .tip-text { font-size: 0.95rem; color: var(--tip-text); line-height: 1.6; font-weight: 500; }
+        .daily-tip .tip-refresh {
+            font-size: 1.1rem; flex-shrink: 0; opacity: 0.5; transition: all 0.3s ease;
+            cursor: pointer; background: none; border: none; padding: 4px;
+        }
+        .daily-tip .tip-refresh:hover { opacity: 1; transform: rotate(180deg); }
+
+        /* ===== SEARCH ===== */
+        .search-wrapper { max-width: 500px; margin: 20px auto 10px; padding: 0 20px; }
+        .search-input {
+            width: 100%; padding: 14px 20px 14px 45px;
+            border: 1px solid var(--filter-border); border-radius: 50px;
+            font-size: 1rem; font-family: 'Tajawal', sans-serif;
+            background: var(--search-bg); backdrop-filter: blur(10px);
+            color: var(--text-dark); transition: all 0.3s ease;
+            outline: none; direction: rtl;
+        }
+        .search-input::placeholder { color: var(--text-light); }
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(139,92,246,0.15); }
+        .search-container { position: relative; }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-light); font-size: 1.1rem; pointer-events: none; }
+
+        /* ===== RESOURCE COUNT ===== */
+        .resource-count { text-align: center; color: var(--text-light); font-size: 0.9rem; margin-bottom: 10px; padding: 0 20px; }
+
+        /* ===== FILTERS ===== */
+        .filters-wrapper {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--filters-wrapper-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(226,232,240,0.3);
+            padding: 12px 0; transition: box-shadow 0.3s ease;
+        }
+        .filters-wrapper.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .filters {
+            display: flex; flex-wrap: nowrap; gap: 8px; padding: 0 20px;
+            max-width: 1200px; margin: 0 auto;
+            overflow-x: auto; -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; -ms-overflow-style: none;
+        }
+        .filters::-webkit-scrollbar { display: none; }
+        .filter-btn {
+            background: var(--filter-bg); border: 1px solid var(--filter-border);
+            padding: 8px 16px; border-radius: 30px; cursor: pointer;
+            font-size: 0.9rem; font-weight: 500; color: var(--text-light);
+            transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            display: flex; align-items: center; gap: 6px;
+            white-space: nowrap; flex-shrink: 0; font-family: 'Tajawal', sans-serif;
+        }
+        .filter-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-color: var(--primary); color: var(--primary); }
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 15px rgba(139,92,246,0.3); }
+        .filter-btn.top5-btn { background: linear-gradient(135deg, #fef08a, #facc15); color: #854d0e; border-color: #fde047; font-weight: 700; }
+        .filter-btn.top5-btn:hover, .filter-btn.top5-btn.active { background: linear-gradient(135deg, #facc15, #eab308); color: white; box-shadow: 0 4px 15px rgba(234,179,8,0.4); }
+        .filter-btn.fav-btn { position: relative; }
+        .fav-count-badge {
+            position: absolute; top: -6px; left: -6px;
+            background: var(--fav-badge); color: white;
+            font-size: 0.65rem; font-weight: 700;
+            width: 18px; height: 18px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .fav-count-badge.hidden { display: none; }
+
+        /* ===== GRID ===== */
+        .grid-container {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px; max-width: 1200px; margin: 0 auto; padding: 20px 20px 40px; flex-grow: 1;
+        }
+        .empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-light); }
+        .empty-state .emoji { font-size: 3rem; margin-bottom: 15px; }
+        .empty-state p { font-size: 1.1rem; }
+
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border); border-radius: 16px; padding: 22px;
+            text-decoration: none; color: var(--text-dark);
+            transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+            display: flex; flex-direction: column; justify-content: flex-start;
+            box-shadow: 0 4px 20px rgba(31,38,135,0.04);
+            position: relative; overflow: hidden;
+            opacity: 0; transform: translateY(15px);
+            animation: fadeIn 0.4s ease forwards;
+        }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px var(--card-hover-shadow); border-color: rgba(139,92,246,0.25); }
+        .card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+        .card-emoji { font-size: 2.2rem; }
+        .fav-btn-card {
+            background: none; border: none; font-size: 1.3rem; cursor: pointer;
+            padding: 4px; transition: all 0.3s ease; opacity: 0.4; filter: grayscale(1);
+        }
+        .fav-btn-card:hover { opacity: 1; filter: grayscale(0); transform: scale(1.2); }
+        .fav-btn-card.is-fav { opacity: 1; filter: grayscale(0); animation: heartPop 0.4s ease; }
+        @keyframes heartPop { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
+        .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-dark); }
+        .card-desc { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+        .badge-advanced { font-size: 0.65rem; background: var(--advanced-bg); color: var(--advanced-text); padding: 2px 8px; border-radius: 12px; font-weight: 700; flex-shrink: 0; }
+        .book-card { border-right: 4px solid var(--primary); }
+        .top5-card { border: 2px solid var(--top5-border); background: var(--top5-bg); }
+        .card:not(.book-card) .external-arrow {
+            position: absolute; top: 14px; left: 14px;
+            font-size: 0.85rem; color: var(--text-light);
+            opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translate(3px, 3px); pointer-events: none;
+        }
+        .card:not(.book-card):hover .external-arrow { opacity: 1; transform: translate(0, 0); }
+
+        /* ===== FAQ SECTION ===== */
+        .faq-section {
+            max-width: 800px; margin: 40px auto; padding: 0 20px;
+        }
+        .faq-title {
+            text-align: center; font-size: 1.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 6px;
+        }
+        .faq-title span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .faq-subtitle { text-align: center; font-size: 0.9rem; color: var(--text-light); margin-bottom: 20px; }
+        .faq-item {
+            background: var(--faq-bg); backdrop-filter: blur(8px);
+            border: 1px solid var(--faq-border); border-radius: 14px;
+            margin-bottom: 10px; overflow: hidden; transition: all 0.3s ease;
+        }
+        .faq-item:hover { border-color: rgba(139,92,246,0.3); }
+        .faq-question {
+            width: 100%; padding: 18px 20px; background: none; border: none;
+            display: flex; align-items: center; justify-content: space-between;
+            cursor: pointer; font-family: 'Tajawal', sans-serif;
+            font-size: 1rem; font-weight: 600; color: var(--text-dark);
+            transition: all 0.3s ease; text-align: right;
+        }
+        .faq-question:hover { color: var(--primary); }
+        .faq-icon {
+            font-size: 1.2rem; transition: transform 0.3s ease; flex-shrink: 0; margin-right: 12px;
+        }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-answer {
+            max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 20px;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 300px; padding: 0 20px 18px;
+        }
+        .faq-answer p {
+            font-size: 0.92rem; color: var(--text-medium); line-height: 1.8;
+        }
+
+        /* ===== MOTIVATION BANNER ===== */
+        .motivation-banner { max-width: 1200px; margin: 0 auto 20px; padding: 0 20px; }
+        .motivation-content {
+            background: var(--tip-bg); border: 1px solid var(--tip-border);
+            border-radius: 16px; padding: 28px 24px; text-align: center;
+        }
+        .motivation-content h3 { font-size: 1.15rem; font-weight: 700; color: var(--tip-text); margin-bottom: 8px; }
+        .motivation-content p { font-size: 0.95rem; color: var(--text-medium); line-height: 1.7; max-width: 600px; margin: 0 auto 16px; }
+        .motivation-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .motivation-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 18px; border-radius: 30px;
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            color: var(--text-medium); text-decoration: none;
+            font-size: 0.88rem; font-weight: 500; transition: all 0.3s ease;
+        }
+        .motivation-link:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(139,92,246,0.1); }
+
+        /* ===== PROGRESS ===== */
+        .progress-section { max-width: 1200px; margin: 0 auto; padding: 0 20px 30px; }
+        .progress-card {
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border); border-radius: 16px; padding: 20px;
+        }
+        .progress-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .progress-title { font-size: 1rem; font-weight: 700; color: var(--text-dark); }
+        .progress-percent { font-size: 0.95rem; font-weight: 700; color: var(--primary); }
+        .progress-bar-bg { height: 8px; background: var(--filter-border); border-radius: 8px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 8px; transition: width 0.5s ease; width: 0%; }
+        .progress-message { font-size: 0.85rem; color: var(--text-light); margin-top: 8px; text-align: center; }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed; bottom: 25px; left: 25px;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: var(--primary); color: white; border: none; cursor: pointer;
+            font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(139,92,246,0.35);
+            opacity: 0; transform: translateY(20px); transition: all 0.3s ease; z-index: 200;
+        }
+        .back-to-top.visible { opacity: 1; transform: translateY(0); }
+        .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(139,92,246,0.45); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--footer-bg); backdrop-filter: blur(10px);
+            border-top: 1px solid var(--footer-border);
+            padding: 35px 20px; text-align: center; margin-top: auto;
+        }
+        .creator-info { font-size: 1rem; color: var(--text-medium); margin-bottom: 18px; line-height: 1.8; }
+        .creator-info strong { color: var(--primary); font-size: 1.2rem; }
+        .website-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white; text-decoration: none; padding: 11px 28px; border-radius: 30px;
+            font-weight: 700; font-size: 1rem; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139,92,246,0.3);
+        }
+        .website-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(139,92,246,0.4); }
+        .website-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+
+        .blob { position: fixed; z-index: -1; filter: blur(80px); opacity: 0.4; pointer-events: none; transition: background 0.5s ease, opacity 0.5s ease; }
+        .blob-1 { top: -5%; right: -5%; width: 350px; height: 350px; background: var(--blob1); border-radius: 50%; }
+        .blob-2 { bottom: -5%; left: -5%; width: 400px; height: 400px; background: var(--blob2); border-radius: 50%; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero { padding: 50px 16px 16px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .intro-card { padding: 25px 18px; }
+            .intro-card h2 { font-size: 1.3rem; }
+            .intro-pillars { grid-template-columns: repeat(2, 1fr); }
+            .levels-grid { grid-template-columns: repeat(2, 1fr); }
+            .secrets-grid { grid-template-columns: 1fr; }
+            .search-wrapper { max-width: 100%; padding: 0 16px; margin-top: 16px; }
+            .filters { gap: 6px; padding: 0 16px; }
+            .filter-btn { padding: 7px 14px; font-size: 0.85rem; }
+            .grid-container { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding: 16px 16px 30px; }
+            .card { padding: 18px; border-radius: 14px; }
+            .card-emoji { font-size: 2rem; }
+            .card-title { font-size: 1rem; }
+            .card-desc { font-size: 0.85rem; }
+            .blob-1 { width: 250px; height: 250px; }
+            .blob-2 { width: 300px; height: 300px; }
+            .daily-tip { margin: 16px 16px 0; padding: 14px 16px; }
+            .motivation-content { padding: 22px 18px; }
+            .faq-question { font-size: 0.95rem; padding: 15px 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { padding: 40px 14px 14px; }
+            .hero h1 { font-size: 1.75rem; }
+            .hero p { font-size: 0.92rem; }
+            .intro-pillars { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .levels-grid { grid-template-columns: 1fr; }
+            .search-wrapper { padding: 0 14px; margin-top: 14px; }
+            .search-input { padding: 12px 16px 12px 40px; font-size: 0.9rem; }
+            .filters-wrapper { padding: 10px 0; }
+            .filters { padding: 0 14px; gap: 6px; }
+            .filter-btn { padding: 6px 12px; font-size: 0.8rem; gap: 4px; }
+            .grid-container { grid-template-columns: 1fr; gap: 12px; padding: 14px 14px 30px; }
+            .card { padding: 16px; border-radius: 12px; }
+            .card-emoji { font-size: 1.8rem; }
+            footer { padding: 28px 14px; }
+            .creator-info { font-size: 0.92rem; }
+            .creator-info strong { font-size: 1.05rem; }
+            .website-btn { padding: 10px 22px; font-size: 0.9rem; }
+            .back-to-top { width: 40px; height: 40px; bottom: 18px; left: 18px; font-size: 1.1rem; }
+            .blob-1 { width: 180px; height: 180px; opacity: 0.3; }
+            .blob-2 { width: 200px; height: 200px; opacity: 0.3; }
+            .theme-toggle { width: 38px; height: 38px; font-size: 1rem; top: 12px; left: 12px; }
+            .daily-tip { margin: 14px 14px 0; flex-direction: column; gap: 8px; padding: 14px; }
+            .daily-tip .tip-refresh { align-self: flex-end; }
+            .motivation-banner { padding: 0 14px; margin-bottom: 30px; }
+            .motivation-content { padding: 20px 14px; }
+            .motivation-links { gap: 8px; }
+            .motivation-link { padding: 6px 14px; font-size: 0.82rem; }
+            .progress-section { padding: 0 14px 20px; }
+            .progress-card { padding: 16px; }
+            .faq-section { padding: 0 14px; }
+            .secrets-section, .levels-section, .keywords-section, .intro-section { padding: 0 14px; }
+            .roadmap-btn { padding: 12px 24px; font-size: 0.95rem; }
+        }
+
+        @media (max-width: 360px) {
+            .hero h1 { font-size: 1.5rem; }
+            .hero p { font-size: 0.85rem; }
+            .filter-btn { padding: 5px 10px; font-size: 0.75rem; }
+            .intro-pillars { grid-template-columns: 1fr; }
+        }
+
+        @media (hover: none) {
+            .card:hover { transform: none; box-shadow: 0 4px 20px rgba(31,38,135,0.04); border-color: var(--card-border); }
+            .card .external-arrow { display: none; }
+            .filter-btn:hover { transform: none; }
+            .card:active { transform: scale(0.98); transition-duration: 0.1s; }
+            .fav-btn-card { opacity: 0.6; filter: grayscale(0.5); }
+        }
+
+        .filter-btn:focus-visible, .website-btn:focus-visible,
+        .back-to-top:focus-visible, .search-input:focus-visible,
+        .theme-toggle:focus-visible, .faq-question:focus-visible {
+            outline: 2px solid var(--primary); outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">🎨</div>
+        <div class="loading-text">جاري تحميل مكتبة المصمم...</div>
+        <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+    </div>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الداكن">🌙</button>
+
+    <header class="hero">
+        <h1>مكتبة الإلهام والتصميم</h1>
+        <p>مرجعك الشامل والهادئ لكل ما تحتاجه في عالم تصميم واجهة وتجربة المستخدم. استكشف، تعلم، وابدع.</p>
+    </header>
+
+    <!-- INTRO SECTION -->
+    <section class="intro-section" id="introSection">
+        <div class="intro-card">
+            <h2>ما هو <span>UI/UX Design</span>؟</h2>
+            <p class="intro-desc">
+                تصميم واجهة المستخدم (UI) يهتم بالشكل البصري — الألوان، الخطوط، الأزرار، والتخطيطات.
+                أما تصميم تجربة المستخدم (UX) فيركز على الشعور — كيف يتنقل المستخدم؟ هل يجد ما يريد بسهولة؟
+                هل يشعر بالراحة؟ الاثنان معاً يصنعان منتجات رقمية لا تُنسى.
+            </p>
+            <div class="intro-pillars">
+                <div class="pillar">
+                    <div class="pillar-icon">🎯</div>
+                    <div class="pillar-title">البحث</div>
+                    <div class="pillar-desc">فهم المستخدم واحتياجاته الحقيقية</div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">✏️</div>
+                    <div class="pillar-title">التصميم</div>
+                    <div class="pillar-desc">بناء واجهات جميلة وسهلة الاستخدام</div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">🧪</div>
+                    <div class="pillar-title">الاختبار</div>
+                    <div class="pillar-desc">التحقق من فعالية التصميم مع المستخدمين</div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">🔄</div>
+                    <div class="pillar-title">التكرار</div>
+                    <div class="pillar-desc">التحسين المستمر بناءً على البيانات</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILL LEVELS -->
+    <section class="levels-section">
+        <h2 class="levels-title">📊 من أين تبدأ؟ <span>اختر مستواك</span></h2>
+        <div class="levels-grid">
+            <div class="level-card beginner" data-level="beginner">
+                <div class="level-emoji">🌱</div>
+                <div class="level-name">مبتدئ</div>
+                <div class="level-desc">لا تعرف شيئاً عن المجال وتريد البداية</div>
+                <ul class="level-items">
+                    <li>تعلّم الفرق بين UI و UX</li>
+                    <li>ابدأ بـ Figma (مجاني)</li>
+                    <li>شاهد قنوات يوتيوب المقترحة</li>
+                    <li>اقرأ "Don't Make Me Think"</li>
+                    <li>صمم شاشة بسيطة يومياً</li>
+                </ul>
+            </div>
+            <div class="level-card intermediate" data-level="intermediate">
+                <div class="level-emoji">🌿</div>
+                <div class="level-name">متوسط</div>
+                <div class="level-desc">تعرف الأساسيات وتريد التعمق</div>
+                <ul class="level-items">
+                    <li>ادرس قوانين الـ UX (Laws of UX)</li>
+                    <li>تعلّم Design Systems</li>
+                    <li>ابنِ معرض أعمال على UXfolio</li>
+                    <li>اختبر تصاميمك مع Maze</li>
+                    <li>اقرأ "Refactoring UI"</li>
+                </ul>
+            </div>
+            <div class="level-card advanced" data-level="advanced">
+                <div class="level-emoji">🔥</div>
+                <div class="level-name">متقدم</div>
+                <div class="level-desc">لديك خبرة وتريد الاحتراف</div>
+                <ul class="level-items">
+                    <li>أتقن UX Research المتقدم</li>
+                    <li>ادرس علم النفس المعرفي</li>
+                    <li>ابنِ Design System خاص بك</li>
+                    <li>استخدم Hotjar لتحليل السلوك</li>
+                    <li>ساهم في مجتمعات التصميم</li>
+                </ul>
+            </div>
+            <div class="level-card expert" data-level="expert">
+                <div class="level-emoji">👑</div>
+                <div class="level-name">خبير</div>
+                <div class="level-desc">محترف يبحث عن التميز</div>
+                <ul class="level-items">
+                    <li>قُد فريق تصميم وأرشد المبتدئين</li>
+                    <li>انشر مقالات ودراسات حالة</li>
+                    <li>تحدّث في مؤتمرات التصميم</li>
+                    <li>طوّر أدوات ومكتبات للمجتمع</li>
+                    <li>ابتكر منهجيات جديدة</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESIGN SECRETS -->
+    <section class="secrets-section">
+        <h2 class="secrets-title">🔑 أسرار التصميم التي <span>لا يخبرك بها أحد</span></h2>
+        <div class="secrets-grid" id="secretsGrid">
+        </div>
+    </section>
+
+    <!-- SEARCH KEYWORDS -->
+    <section class="keywords-section">
+        <div class="keywords-card">
+            <h3>🔍 طوّر مهارة البحث لديك</h3>
+            <p class="kw-subtitle">المصمم المحترف يعرف كيف يبحث. جرّب هذه الكلمات المفتاحية وأدوات الذكاء الاصطناعي:</p>
+            <div class="keywords-tags" id="keywordsTags">
+            </div>
+        </div>
+    </section>
+
+    <!-- DAILY TIP -->
+    <div class="daily-tip" id="dailyTip" style="max-width: 650px; margin: 25px auto 0;">
+        <span class="tip-icon">💡</span>
+        <div class="tip-content">
+            <div class="tip-label">نصيحة اليوم</div>
+            <div class="tip-text" id="tipText"></div>
+        </div>
+        <button class="tip-refresh" id="tipRefresh" aria-label="نصيحة جديدة">🔄</button>
+    </div>
+
+    <!-- ROADMAP BUTTON -->
+    <div class="roadmap-btn-wrap">
+        <a href="roadmap.html" class="roadmap-btn">
+            <span>🗺️</span>
+            <span>خارطة الطريق من الصفر للاحتراف</span>
+            <span class="arrow">←</span>
+        </a>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-wrapper">
+        <div class="search-container">
+            <input type="search" class="search-input" id="searchInput" placeholder="ابحث عن أداة أو موقع..." aria-label="بحث في المكتبة">
+            <span class="search-icon">🔍</span>
+        </div>
+    </div>
+
+    <p class="resource-count" id="resourceCount"></p>
+
+    <!-- FILTERS -->
+    <div class="filters-wrapper" id="filtersWrapper">
+        <div class="filters" id="filters" role="tablist" aria-label="تصفية الموارد">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">🌐 الكل</button>
+            <button class="filter-btn fav-btn" data-filter="favorites" role="tab" aria-selected="false">❤️ المفضلة <span class="fav-count-badge hidden" id="favBadge">0</span></button>
+            <button class="filter-btn top5-btn" data-filter="top5" role="tab" aria-selected="false">🔥 أهم 5</button>
+            <button class="filter-btn" data-filter="colors" role="tab" aria-selected="false">🎨 الألوان</button>
+            <button class="filter-btn" data-filter="inspiration" role="tab" aria-selected="false">✨ الإلهام</button>
+            <button class="filter-btn" data-filter="stock" role="tab" aria-selected="false">🖼️ الصور</button>
+            <button class="filter-btn" data-filter="icons" role="tab" aria-selected="false">💎 الأيقونات</button>
+            <button class="filter-btn" data-filter="ui" role="tab" aria-selected="false">🧩 العناصر</button>
+            <button class="filter-btn" data-filter="typography" role="tab" aria-selected="false">🔤 الخطوط</button>
+            <button class="filter-btn" data-filter="tools" role="tab" aria-selected="false">🛠️ الأدوات</button>
+            <button class="filter-btn" data-filter="testing" role="tab" aria-selected="false">🧪 اختبار UX</button>
+            <button class="filter-btn" data-filter="accessibility" role="tab" aria-selected="false">♿ الوصول</button>
+            <button class="filter-btn" data-filter="resources" role="tab" aria-selected="false">📚 المصادر</button>
+            <button class="filter-btn" data-filter="courses" role="tab" aria-selected="false">🎓 التعلم</button>
+            <button class="filter-btn" data-filter="youtube" role="tab" aria-selected="false">📺 يوتيوب</button>
+            <button class="filter-btn" data-filter="community" role="tab" aria-selected="false">💬 المجتمعات</button>
+            <button class="filter-btn" data-filter="books" role="tab" aria-selected="false">📖 الكتب</button>
+            <button class="filter-btn" data-filter="patterns" role="tab" aria-selected="false">⭐ الأنماط</button>
+            <button class="filter-btn" data-filter="ai-tools" role="tab" aria-selected="false">🤖 أدوات AI</button>
+        </div>
+    </div>
+
+    <!-- GRID -->
+    <main class="grid-container" id="grid" role="tabpanel"></main>
+
+    <!-- MOTIVATION -->
+    <div class="motivation-banner">
+        <div class="motivation-content">
+            <h3>🚀 لا تتوقف هنا! استمر في الاستكشاف</h3>
+            <p>هذه المكتبة هي نقطة البداية فقط. العالم مليء بالموارد والمعرفة. ابحث، جرّب، واصنع شيئاً كل يوم.</p>
+            <div class="motivation-links">
+                <a href="https://medium.com/tag/ui-ux-design" target="_blank" rel="noopener" class="motivation-link">📝 مقالات Medium</a>
+                <a href="https://www.youtube.com/results?search_query=ui+ux+design+tutorial" target="_blank" rel="noopener" class="motivation-link">📺 يوتيوب</a>
+                <a href="https://x.com/search?q=uidesign" target="_blank" rel="noopener" class="motivation-link">🐦 مجتمع X</a>
+                <a href="https://1drv.ms/f/c/f78e4411ca8bad66/IgBUXhTCgD3zSYlY6arNDV4ZAaAMebY_Ii-GvoJsk7ZLuY0" target="_blank" rel="noopener" class="motivation-link">📚 كتب مشاركة</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-section">
+        <div class="progress-card">
+            <div class="progress-header">
+                <span class="progress-title">📈 تقدمك في الاستكشاف</span>
+                <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <p class="progress-message" id="progressMessage"></p>
+        </div>
+    </div>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faqSection">
+        <h2 class="faq-title">❓ <span>أسئلة شائعة</span></h2>
+        <p class="faq-subtitle">أجوبة لأكثر الأسئلة تكراراً عن مجال UI/UX</p>
+        <div id="faqContainer"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="creator-info">
+            صُنع بـ ❤️ بواسطة <strong>مكتبة المصمم</strong><br>
+            <small>مرجعك الدائم في عالم التصميم</small>
+        </div>
+        <a href="https://www.instagram.com/rebhe_ibrahim?igsh=MWV1OWN6emNiYXJlZg==/" target="_blank" rel="noopener noreferrer" class="website-btn">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            تابعنا
+        </a>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">↑</button>
+
+    <script>
+        // ===== LOADING =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1600);
+        });
+
+        // ===== DATA =====
+        const resources = [
+            // Colors
+            { title: "Adobe Color", link: "https://color.adobe.com/", category: "colors", emoji: "🎨", desc: "إنشاء وتصفح لوحات ألوان احترافية" },
+            { title: "Coolors", link: "https://coolors.co/", category: "colors", emoji: "🎨", desc: "مولد لوحات ألوان سريع وجميل" },
+            { title: "Color Hunt", link: "https://colorhunt.co/", category: "colors", emoji: "🎨", desc: "مجموعة لوحات ألوان منتقاة يدوياً" },
+            { title: "Happy Hues", link: "https://www.happyhues.co/", category: "colors", emoji: "🎨", desc: "ألوان مع معاينات حية على واجهات" },
+            { title: "Khroma", link: "http://khroma.co/", category: "colors", emoji: "🎨", desc: "ذكاء اصطناعي يتعلم ذوقك في الألوان" },
+            { title: "BrandColors", link: "https://brandcolors.net/", category: "colors", emoji: "🎨", desc: "ألوان العلامات التجارية الرسمية" },
+            { title: "Colormind", link: "http://colormind.io/", category: "colors", emoji: "🎨", desc: "مولد ألوان بالذكاء الاصطناعي" },
+            { title: "ColorLisa", link: "https://colorlisa.com/", category: "colors", emoji: "🎨", desc: "لوحات ألوان مستوحاة من الفن العالمي" },
+
+            // Inspiration
+            { title: "Dribbble", link: "https://dribbble.com/", category: "inspiration", emoji: "✨", desc: "منصة عرض أعمال المصممين العالميين" },
+            { title: "Behance", link: "https://www.behance.net/", category: "inspiration", emoji: "✨", desc: "معرض أعمال إبداعية شامل من Adobe" },
+            { title: "Awwwards", link: "https://www.awwwards.com/", category: "inspiration", emoji: "✨", desc: "أفضل تصميمات المواقع المميزة" },
+            { title: "Mobbin", link: "https://mobbin.com/", category: "inspiration", emoji: "✨", isTop5: true, desc: "آلاف شاشات التطبيقات الحقيقية للاستلهام" },
+            { title: "Muzli", link: "https://muz.li/", category: "inspiration", emoji: "✨", desc: "مصدر إلهام يومي للمصممين" },
+            { title: "UI Movement", link: "https://uimovement.com/", category: "inspiration", emoji: "✨", desc: "حركات وتفاعلات UI ملهمة" },
+            { title: "Pinterest", link: "https://www.pinterest.com/", category: "inspiration", emoji: "✨", desc: "محرك بحث بصري للأفكار والإلهام" },
+            { title: "Designspiration", link: "https://www.designspiration.com/", category: "inspiration", emoji: "✨", desc: "مجتمع إلهام بصري راقٍ" },
+            { title: "Page Flows", link: "https://pageflows.com/", category: "inspiration", emoji: "✨", isTop5: true, desc: "UX flows كاملة لتطبيقات حقيقية" },
+            { title: "Land Book", link: "https://land-book.com/", category: "inspiration", emoji: "✨", isTop5: true, desc: "أفضل إلهام لصفحات الهبوط ومواقع SaaS" },
+
+            // Stock
+            { title: "Unsplash", link: "https://unsplash.com/", category: "stock", emoji: "🖼️", desc: "صور مجانية عالية الجودة" },
+            { title: "Pexels", link: "https://www.pexels.com/", category: "stock", emoji: "🖼️", desc: "صور وفيديوهات مجانية" },
+            { title: "Freepik", link: "https://www.freepik.com/", category: "stock", emoji: "🖼️", desc: "رسومات وصور وقوالب مجانية" },
+            { title: "Pixabay", link: "https://pixabay.com/", category: "stock", emoji: "🖼️", desc: "وسائط مجانية للاستخدام التجاري" },
+
+            // Icons
+            { title: "Flaticon", link: "https://www.flaticon.com/", category: "icons", emoji: "💎", desc: "أكبر مكتبة أيقونات مجانية" },
+            { title: "Font Awesome", link: "https://fontawesome.com/", category: "icons", emoji: "💎", desc: "مكتبة أيقونات ويب شهيرة" },
+            { title: "Heroicons", link: "https://heroicons.com/", category: "icons", emoji: "💎", desc: "أيقونات SVG أنيقة من Tailwind" },
+            { title: "Phosphor Icons", link: "https://phosphoricons.com/", category: "icons", emoji: "💎", desc: "عائلة أيقونات مرنة وجميلة" },
+            { title: "unDraw", link: "https://undraw.co/", category: "icons", emoji: "💎", desc: "رسومات توضيحية مجانية قابلة للتخصيص" },
+            { title: "LottieFiles", link: "https://lottiefiles.com/", category: "icons", emoji: "💎", desc: "رسوم متحركة خفيفة للواجهات" },
+            { title: "DrawKit", link: "https://www.drawkit.com/", category: "icons", emoji: "💎", desc: "رسوم توضيحية مجانية احترافية" },
+
+            // UI Elements
+            { title: "Blobmaker", link: "https://www.blobmaker.app/", category: "ui", emoji: "🧩", desc: "إنشاء أشكال عضوية (blobs) مخصصة" },
+            { title: "App Icon Generator", link: "https://appicon.co/", category: "ui", emoji: "🧩", desc: "إنشاء أيقونات تطبيقات بكل المقاسات" },
+            { title: "UI Patterns", link: "https://ui-patterns.com/", category: "patterns", emoji: "🧩", isAdvanced: true, desc: "مورد متقدم لأنماط الواجهات" },
+
+            // Typography
+            { title: "Google Fonts", link: "https://fonts.google.com/", category: "typography", emoji: "🔤", desc: "مكتبة خطوط مجانية ضخمة من Google" },
+            { title: "Fontpair", link: "https://fontpair.co/", category: "typography", emoji: "🔤", isAdvanced: true, desc: "تنسيق ومزاوجة الخطوط" },
+            { title: "Typewolf", link: "https://www.typewolf.com/", category: "typography", emoji: "🔤", isAdvanced: true, desc: "إلهام متقدم للطباعة" },
+
+            // Tools
+            { title: "Figma", link: "https://www.figma.com/", category: "tools", emoji: "🛠️", desc: "أداة التصميم التعاوني الأشهر" },
+            { title: "Sketch", link: "https://www.sketch.com/", category: "tools", emoji: "🛠️", desc: "أداة تصميم واجهات لنظام Mac" },
+            { title: "Adobe XD", link: "https://helpx.adobe.com/support/xd.html", category: "tools", emoji: "🛠️", desc: "أداة Adobe لتصميم الواجهات" },
+            { title: "InVision", link: "https://www.invisionapp.com/", category: "tools", emoji: "🛠️", desc: "منصة للنماذج الأولية والتعاون" },
+            { title: "Framer", link: "https://www.framer.com/", category: "tools", emoji: "🛠️", desc: "تصميم تفاعلي ونشر مباشر" },
+
+            // Testing
+            { title: "Maze", link: "https://maze.co/", category: "testing", emoji: "🧪", desc: "اختبارات قابلية الاستخدام عن بعد" },
+            { title: "Hotjar", link: "https://www.hotjar.com/", category: "testing", emoji: "🧪", desc: "تحليل سلوك المستخدمين وخرائط حرارية" },
+            { title: "UsabilityHub", link: "https://usabilityhub.com/", category: "testing", emoji: "🧪", isAdvanced: true, desc: "اختبارات التفضيل والانطباع الأول" },
+
+            // Accessibility
+            { title: "WebAIM Contrast", link: "https://webaim.org/resources/contrastchecker/", category: "accessibility", emoji: "♿", isAdvanced: true, desc: "فحص تباين الألوان للوصول" },
+
+            // Resources
+            { title: "Nielsen Norman Group", link: "https://www.nngroup.com/", category: "resources", emoji: "📚", desc: "أبحاث ومقالات UX من الخبراء" },
+            { title: "UX Collective", link: "https://uxdesign.cc/", category: "resources", emoji: "📚", desc: "مقالات ودروس UX على Medium" },
+            { title: "Smashing Magazine", link: "https://www.smashingmagazine.com/category/ux-design", category: "resources", emoji: "📚", desc: "مجلة ويب شاملة للمصممين والمطورين" },
+            { title: "Laws of UX", link: "https://lawsofux.com/", category: "resources", emoji: "📚", isTop5: true, desc: "قوانين علم النفس في التصميم — مرجع لا غنى عنه" },
+
+            // Courses
+            { title: "Interaction Design Foundation", link: "https://www.interaction-design.org/", category: "courses", emoji: "🎓", desc: "دورات أكاديمية في تصميم التفاعل" },
+            { title: "Coursera", link: "https://www.coursera.org/", category: "courses", emoji: "🎓", desc: "دورات من جامعات عالمية" },
+            { title: "LinkedIn Learning", link: "https://www.linkedin.com/learning/", category: "courses", emoji: "🎓", desc: "دورات مهنية متنوعة" },
+            { title: "Skillshare", link: "https://www.skillshare.com/", category: "courses", emoji: "🎓", desc: "دورات إبداعية وتصميمية" },
+
+            // YouTube
+            { title: "The Futur", link: "https://www.youtube.com/user/TheSkoolRocks", category: "youtube", emoji: "📺", desc: "محتوى عن التصميم والعمل الحر" },
+            { title: "Charli Marie", link: "https://www.youtube.com/c/CharliMarieTV", category: "youtube", emoji: "📺", desc: "يوميات ونصائح مصممة محترفة" },
+            { title: "Dansky", link: "https://www.youtube.com/user/ForeverDansky", category: "youtube", emoji: "📺", desc: "دروس تصميم UI/UX عملية" },
+            { title: "Adobe Creative Cloud", link: "https://www.youtube.com/c/AdobeCreativeCloud", category: "youtube", emoji: "📺", desc: "دروس رسمية لأدوات Adobe" },
+            { title: "Figma", link: "https://youtube.com/@figma", category: "youtube", emoji: "📺", desc: "قناة Figma الرسمية — دروس وتحديثات" },
+            { title: "Design Course", link: "https://youtube.com/@designcourse", category: "youtube", emoji: "📺", desc: "دروس تصميم ويب وUI شاملة" },
+            { title: "Flux Academy", link: "https://youtube.com/@fluxacademy", category: "youtube", emoji: "📺", desc: "تصميم ويب وبناء أعمال حرة" },
+            { title: "Sketch Together", link: "https://youtube.com/@sketchtogether", category: "youtube", emoji: "📺", desc: "دروس تصميم عملية خطوة بخطوة" },
+            { title: "Mizko", link: "https://youtube.com/@mizko", category: "youtube", emoji: "📺", desc: "محتوى UI/UX ونصائح مهنية" },
+            { title: "دورة UI/UX عربية", link: "https://www.youtube.com/watch?v=EqSd8vXGcBk&list=PLRemWV5koZLBR1khj5OlC_xLkdsI8G5DF", category: "youtube", emoji: "📺", desc: "سلسلة دروس UI/UX بالعربي" },
+            { title: "مقدمة UI/UX", link: "https://www.youtube.com/watch?v=jwCmIBJ8Jtc", category: "youtube", emoji: "📺", desc: "فيديو تعريفي شامل عن المجال" },
+            { title: "كورس UI/UX كامل", link: "https://www.youtube.com/watch?v=kbZejnPXyLM", category: "youtube", emoji: "📺", desc: "كورس مكثف وشامل لتعلم التصميم" },
+            { title: "UI Design Tutorial", link: "https://www.youtube.com/watch?v=c9Wg6Cb_YlU", category: "youtube", emoji: "📺", desc: "درس عملي لتصميم واجهة من الصفر" },
+
+            // Communities
+            { title: "Designer News", link: "https://www.designernews.co/", category: "community", emoji: "💬", desc: "أخبار ونقاشات التصميم" },
+            { title: "Reddit UI_Design", link: "https://www.reddit.com/r/UI_Design/", category: "community", emoji: "💬", desc: "مجتمع Reddit لتصميم الواجهات" },
+            { title: "UX StackExchange", link: "https://ux.stackexchange.com/", category: "community", emoji: "💬", desc: "أسئلة وأجوبة UX" },
+
+            // Books
+            { title: "Don't Make Me Think", link: "https://www.nngroup.com/books/dont-make-me-think-revisited/", category: "books", emoji: "📖", isBook: true, desc: "كتاب أساسي عن سهولة الاستخدام" },
+            { title: "The Design of Everyday Things", link: "https://mitpress.mit.edu/9780262525671/the-design-of-everyday-things-revised-and-expanded-edition/", category: "books", emoji: "📖", isBook: true, desc: "فهم تصميم الأشياء اليومية" },
+            { title: "Sprint", link: "https://www.thesprintbook.com/", category: "books", emoji: "📖", isBook: true, desc: "حل المشاكل واختبار الأفكار بسرعة" },
+            { title: "Refactoring UI", link: "https://www.refactoringui.com/", category: "books", emoji: "📖", isBook: true, desc: "تحسين واجهاتك بدون مصمم" },
+            { title: "The Elements of UX", link: "https://www.goodreads.com/book/show/1734146.The_Elements_of_User_Experience", category: "books", emoji: "📖", isBook: true, desc: "أساسيات تجربة المستخدم" },
+            { title: "About Face", link: "https://www.nngroup.com/books/about-face-3-essentials-interaction-design/", category: "books", emoji: "📖", isBook: true, desc: "تصميم التفاعل الاحترافي" },
+            { title: "📚 مكتبة كتب مشتركة", link: "https://1drv.ms/f/c/f78e4411ca8bad66/IgBUXhTCgD3zSYlY6arNDV4ZAaAMebY_Ii-GvoJsk7ZLuY0", category: "books", emoji: "📚", isBook: true, desc: "مجموعة كتب مشاركة للتحميل المباشر" },
+
+            // Patterns & Systems
+            { title: "Material Design", link: "https://m3.material.io/", category: "patterns", emoji: "⭐", desc: "نظام تصميم Google" },
+            { title: "Ant Design", link: "https://ant.design/", category: "patterns", emoji: "⭐", desc: "نظام تصميم للمؤسسات" },
+            { title: "Chakra UI", link: "https://chakra-ui.com/", category: "patterns", emoji: "⭐", desc: "مكتبة مكونات React" },
+            { title: "UXfolio", link: "https://uxfol.io/", category: "patterns", emoji: "📁", desc: "لإنشاء معرض أعمال UX" },
+            { title: "Optimal Workshop", link: "https://www.optimalworkshop.com/", category: "testing", emoji: "🔍", desc: "أدوات بحث UX متقدمة" },
+            { title: "Design Systems Repo", link: "https://designsystemsrepo.com/", category: "patterns", emoji: "⭐", isTop5: true, desc: "مجموعة Design Systems من شركات عالمية كبيرة" },
+
+            // AI Tools
+            { title: "Stitch with Google", link: "https://stitch.withgoogle.com/", category: "ai-tools", emoji: "🤖", desc: "أداة Google لتصميم واجهات بالذكاء الاصطناعي" },
+            { title: "Visily AI", link: "https://www.visily.ai/", category: "ai-tools", emoji: "🤖", desc: "حوّل أفكارك لتصاميم واجهات بالـ AI" },
+            { title: "Uizard", link: "https://uizard.io/", category: "ai-tools", emoji: "🤖", desc: "تصميم واجهات من رسم يدوي أو نص بالـ AI" },
+            { title: "Galileo AI", link: "https://www.usegalileo.ai/", category: "ai-tools", emoji: "🤖", desc: "إنشاء تصاميم UI كاملة من وصف نصي" },
+        ];
+
+        // ===== DESIGN SECRETS =====
+        const designSecrets = [
+            {
+                name: "قاعدة 60-30-10",
+                desc: "وزّع ألوانك: 60% لون مهيمن، 30% لون ثانوي، 10% لون تمييز (Accent). هذه القاعدة تضمن توازناً بصرياً مريحاً.",
+                example: "مثال: خلفية بيضاء 60%، عناصر رمادية 30%، أزرار بنفسجية 10%."
+            },
+            {
+                name: "قانون فيتس (Fitts's Law)",
+                desc: "كلما كان العنصر أكبر وأقرب، كان أسهل في الضغط عليه. اجعل الأزرار المهمة كبيرة وفي متناول الإبهام على الموبايل.",
+                example: "مثال: زر 'إضافة للسلة' يجب أن يكون أكبر من زر 'التفاصيل'."
+            },
+            {
+                name: "التسلسل البصري (Visual Hierarchy)",
+                desc: "العين تتبع ترتيباً: الحجم → اللون → التباين → الموضع. استخدم هذا لتوجيه المستخدم لأهم المعلومات أولاً.",
+                example: "العنوان كبير وداكن، الوصف أصغر ورمادي، الزر ملون ومميز."
+            },
+            {
+                name: "قاعدة الـ 8px Grid",
+                desc: "صمم كل شيء على شبكة مضاعفات 8 (8, 16, 24, 32...). هذا يضمن تناسقاً ونظافة في التصميم عبر كل الشاشات.",
+                example: "الهوامش 16px، المسافات بين العناصر 24px، ارتفاع الزر 48px."
+            },
+            {
+                name: "تأثير فون ريستورف",
+                desc: "العنصر المختلف بصرياً يُتذكر أكثر. اجعل الـ CTA (Call to Action) يبرز بلون مختلف عن باقي الصفحة.",
+                example: "صفحة رمادية بالكامل مع زر برتقالي واحد — العين تذهب إليه فوراً."
+            },
+            {
+                name: "المساحة السلبية (Negative Space)",
+                desc: "الفراغ ليس عيباً — هو عنصر تصميم قوي. المساحة البيضاء تحسن القراءة وتعطي شعوراً بالفخامة والنظافة.",
+                example: "Apple يستخدم فراغات ضخمة حول منتجاته — هذا يجعلها تبدو أهم."
+            },
+            {
+                name: "قانون هيك (Hick's Law)",
+                desc: "كلما زادت الخيارات، زاد وقت القرار. قلّل الخيارات المعروضة واستخدم التصنيف والتدرج.",
+                example: "بدلاً من 20 زر، اعرض 3-5 خيارات رئيسية مع 'المزيد'."
+            },
+            {
+                name: "التناسق > الإبداع",
+                desc: "استخدم نفس الألوان والخطوط والأنماط في كل الصفحات. المستخدم يكره المفاجآت في الواجهة — يريد التوقع.",
+                example: "كل الأزرار الرئيسية بنفسجية، كل الروابط بنفس الحجم واللون."
+            },
+            {
+                name: "قاعدة الـ F-Pattern",
+                desc: "في المحتوى النصي، العين تتحرك بنمط حرف F: سطر أفقي أول، ثم سطر أقصر، ثم عمودي. ضع أهم المحتوى في هذا المسار.",
+                example: "العنوان في الأعلى كاملاً، النقاط المهمة على اليسار، CTA في مسار العين."
+            },
+        ];
+
+        // ===== SEARCH KEYWORDS =====
+        const searchKeywords = [
+            { text: "UI design principles", isAI: false },
+            { text: "UX case study template", isAI: false },
+            { text: "mobile app design patterns", isAI: false },
+            { text: "design system examples", isAI: false },
+            { text: "user persona template", isAI: false },
+            { text: "wireframe to high fidelity", isAI: false },
+            { text: "accessibility WCAG checklist", isAI: false },
+            { text: "micro-interactions examples", isAI: false },
+            { text: "color psychology in design", isAI: false },
+            { text: "responsive design best practices", isAI: false },
+            { text: "UX research methods", isAI: false },
+            { text: "design handoff process", isAI: false },
+            { text: "Stitch with Google", isAI: true },
+            { text: "Visily AI", isAI: true },
+            { text: "Uizard", isAI: true },
+            { text: "Galileo AI", isAI: true },
+            { text: "AI UI generator", isAI: true },
+            { text: "text to UI design", isAI: true },
+        ];
+
+        // ===== FAQ =====
+        const faqData = [
+            { q: "ما الفرق بين UI و UX؟", a: "UI (واجهة المستخدم) يهتم بالشكل البصري: الألوان، الخطوط، الأزرار. UX (تجربة المستخدم) يهتم بالتجربة الكاملة: سهولة الاستخدام، التدفق، رضا المستخدم. الـ UI هو ما تراه، والـ UX هو ما تشعر به." },
+            { q: "هل أحتاج تعلم البرمجة كمصمم UI/UX؟", a: "ليس شرطاً، لكن فهم أساسيات HTML وCSS يساعدك كثيراً في التواصل مع المطورين وفهم حدود التنفيذ. لا تحتاج أن تكون مبرمجاً محترفاً، لكن المعرفة الأساسية ميزة كبيرة." },
+            { q: "ما أفضل أداة للبدء في التصميم؟", a: "Figma هي الخيار الأفضل حالياً — مجانية، تعمل في المتصفح، وتدعم التعاون المباشر. ابدأ بها وتعلّم أساسياتها، ثم استكشف أدوات أخرى حسب احتياجاتك." },
+            { q: "كم يستغرق تعلم UI/UX؟", a: "يعتمد على التفرغ والممارسة. مع دراسة يومية 2-3 ساعات، يمكنك فهم الأساسيات في 2-3 أشهر. الاحتراف يحتاج 1-2 سنة من العمل الفعلي والمشاريع الحقيقية. المفتاح هو الممارسة المستمرة." },
+            { q: "هل يمكنني العمل كمصمم UI/UX عن بعد؟", a: "نعم! UI/UX من أكثر المجالات المناسبة للعمل عن بعد. معظم الأدوات سحابية (Figma, Miro, Maze) ويمكنك التعاون مع فرق عالمية. منصات مثل Upwork وToptal فيها طلب كبير على المصممين." },
+            { q: "ما هو Design System ولماذا هو مهم؟", a: "Design System هو مجموعة من القواعد والمكونات المعيارية (ألوان، خطوط، أزرار، كروت) التي تضمن تناسق التصميم عبر كل المنتج. يوفر الوقت، يقلل الأخطاء، ويسهّل التعاون بين المصممين والمطورين." },
+            { q: "كيف أبني معرض أعمال (Portfolio) قوي؟", a: "ركّز على 3-5 مشاريع بدل 20. لكل مشروع، اعرض: المشكلة → البحث → الحلول → النتائج. استخدم UXfolio أو Notion أو موقع شخصي. الجودة أهم من الكمية." },
+            { q: "ما هي أدوات الذكاء الاصطناعي في التصميم؟", a: "أدوات مثل Galileo AI, Uizard, Visily AI, وStitch with Google تساعدك في توليد تصاميم من وصف نصي أو رسم يدوي. هي أدوات مساعدة وليست بديلاً عن المصمم — استخدمها لتسريع عملك وليس لاستبدال إبداعك." },
+        ];
+
+        // ===== TIPS =====
+        const tips = [
+            "التصميم الجيد لا يُلاحَظ — فقط التصميم السيء هو الذي يلفت الانتباه. حاول أن تكون واجهتك بسيطة وبديهية.",
+            "لا تصمم لنفسك، صمم لمستخدمك. اخرج من فقاعتك واسأل أشخاصاً حقيقيين عن رأيهم.",
+            "قاعدة الـ 60-30-10 في الألوان: 60% لون أساسي، 30% ثانوي، 10% لون تمييز. جربها!",
+            "أفضل طريقة لتعلم التصميم هي إعادة تصميم تطبيقات موجودة. ابدأ بتطبيقك المفضل.",
+            "المساحة البيضاء ليست فراغاً — هي عنصر تصميم أساسي يعطي المحتوى مساحة للتنفس.",
+            "تعلّم الفرق بين UI و UX: الـ UI هو الشكل، والـ UX هو الشعور. كلاهما مهم.",
+            "لا تعتمد على مكتبة واحدة فقط. جرّب أدوات مختلفة واكتشف ما يناسب أسلوبك.",
+            "اقرأ كل يوم مقالة واحدة على الأقل عن التصميم. بعد شهر ستلاحظ فرقاً كبيراً.",
+            "شارك أعمالك حتى لو لم تكن مثالية. التعليقات والنقد البناء هما أسرع طريق للتطور.",
+            "الطباعة (Typography) تشكل 95% من التصميم. استثمر وقتاً في اختيار الخطوط المناسبة.",
+            "استلهم من الطبيعة والعمارة والفن — ليس فقط من مواقع التصميم.",
+            "التناسق أهم من الإبداع المفرط. حافظ على نظام تصميم موحد في مشروعك.",
+            "اختبر تصميمك على أجهزة حقيقية وليس فقط على الشاشة الكبيرة.",
+            "تعلّم مبادئ علم النفس المعرفي — ستفهم لماذا المستخدمون يتصرفون بطريقة معينة.",
+            "لا تخف من البساطة. أحياناً حذف عنصر أقوى من إضافته.",
+            "استخدم أزرار بحجم لا يقل عن 44x44px على الموبايل — هذا معيار Apple و Google.",
+            "الانطباع الأول يتشكل في 0.05 ثانية — تأكد أن صفحتك الأولى مثالية.",
+            "لا تضع أكثر من 3 خطوط في مشروع واحد. خطان كافيان في الغالب.",
+            "استخدم الظلال بحذر — ظلال خفيفة جداً تعطي عمقاً دون فوضى.",
+            "اسأل نفسك دائماً: 'هل يستطيع جدي استخدام هذا التصميم؟' إذا نعم، أنت على الطريق الصحيح.",
+        ];
+
+        // ===== STATE =====
+        const grid = document.getElementById('grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const resourceCount = document.getElementById('resourceCount');
+        const backToTop = document.getElementById('backToTop');
+        const filtersWrapper = document.getElementById('filtersWrapper');
+        const themeToggle = document.getElementById('themeToggle');
+        const tipText = document.getElementById('tipText');
+        const tipRefresh = document.getElementById('tipRefresh');
+        const favBadge = document.getElementById('favBadge');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressMessage = document.getElementById('progressMessage');
+
+        let currentFilter = 'all';
+        let favorites = JSON.parse(localStorage.getItem('designlib-favs') || '[]');
+        let visited = JSON.parse(localStorage.getItem('designlib-visited') || '[]');
+
+        // ===== THEME =====
+        const savedTheme = localStorage.getItem('designlib-theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggle.textContent = '☀️';
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('designlib-theme', isDark ? 'dark' : 'light');
+        });
+
+        // ===== TIP =====
+        function showRandomTip() {
+            tipText.textContent = tips[Math.floor(Math.random() * tips.length)];
+        }
+        showRandomTip();
+        tipRefresh.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showRandomTip();
+        });
+
+        // ===== FAVORITES =====
+        function updateFavBadge() {
+            favBadge.textContent = favorites.length;
+            favBadge.classList.toggle('hidden', favorites.length === 0);
+        }
+        updateFavBadge();
+
+        function toggleFav(title) {
+            const idx = favorites.indexOf(title);
+            if (idx > -1) favorites.splice(idx, 1);
+            else favorites.push(title);
+            localStorage.setItem('designlib-favs', JSON.stringify(favorites));
+            updateFavBadge();
+            renderCards(currentFilter, searchInput.value.trim());
+        }
+
+        // ===== PROGRESS =====
+        function trackVisit(title) {
+            if (!visited.includes(title)) {
+                visited.push(title);
+                localStorage.setItem('designlib-visited', JSON.stringify(visited));
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const total = resources.length;
+            const count = visited.length;
+            const percent = Math.round((count / total) * 100);
+            progressBar.style.width = percent + '%';
+            progressPercent.textContent = percent + '%';
+            if (percent === 0) progressMessage.textContent = 'ابدأ بزيارة المواقع واستكشافها! 🚀';
+            else if (percent < 25) progressMessage.textContent = `زرت ${count} من ${total} — بداية رائعة! 🌱`;
+            else if (percent < 50) progressMessage.textContent = `زرت ${count} من ${total} — أنت في الطريق الصحيح! 💪`;
+            else if (percent < 75) progressMessage.textContent = `زرت ${count} من ${total} — مستكشف حقيقي! 🔥`;
+            else if (percent < 100) progressMessage.textContent = `زرت ${count} من ${total} — أنت قريب جداً من الإنجاز! ⭐`;
+            else progressMessage.textContent = `أنت أسطورة! استكشفت كل المواقع! 🏆`;
+        }
+        updateProgress();
+
+        // ===== RENDER SECRETS =====
+        (function renderSecrets() {
+            const container = document.getElementById('secretsGrid');
+            designSecrets.forEach((s, i) => {
+                container.innerHTML += `
+                    <div class="secret-card" style="animation-delay: ${i * 0.05}s">
+                        <div class="secret-num">${i + 1}</div>
+                        <div class="secret-name">${s.name}</div>
+                        <div class="secret-desc">${s.desc}</div>
+                        <div class="secret-example">💡 ${s.example}</div>
+                    </div>`;
+            });
+        })();
+
+        // ===== RENDER KEYWORDS =====
+        (function renderKeywords() {
+            const container = document.getElementById('keywordsTags');
+            searchKeywords.forEach(kw => {
+                const a = document.createElement('a');
+                a.href = `https://www.google.com/search?q=${encodeURIComponent(kw.text)}`;
+                a.target = '_blank'; a.rel = 'noopener';
+                a.className = 'kw-tag' + (kw.isAI ? ' ai-tool' : '');
+                a.textContent = (kw.isAI ? '🤖 ' : '🔎 ') + kw.text;
+                container.appendChild(a);
+            });
+        })();
+
+        // ===== RENDER FAQ =====
+        (function renderFAQ() {
+            const container = document.getElementById('faqContainer');
+            faqData.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = 'faq-item';
+                div.innerHTML = `
+                    <button class="faq-question" aria-expanded="false">
+                        <span>${item.q}</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer"><p>${item.a}</p></div>`;
+                div.querySelector('.faq-question').addEventListener('click', () => {
+                    const isOpen = div.classList.contains('open');
+                    document.querySelectorAll('.faq-item.open').forEach(el => {
+                        el.classList.remove('open');
+                        el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    });
+                    if (!isOpen) {
+                        div.classList.add('open');
+                        div.querySelector('.faq-question').setAttribute('aria-expanded', 'true');
+                    }
+                });
+                container.appendChild(div);
+            });
+        })();
+
+        // ===== RENDER CARDS =====
+        function getFilteredResources(filter, query = '') {
+            let filtered;
+            if (filter === 'favorites') {
+                filtered = resources.filter(res => favorites.includes(res.title));
+            } else if (filter === 'all') {
+                filtered = [...resources];
+            } else if (filter === 'top5') {
+                filtered = resources.filter(res => res.isTop5);
+            } else {
+                filtered = resources.filter(res => res.category === filter);
+            }
+            // dedupe
+            filtered = filtered.filter((v, i, a) => a.findIndex(t => t.title === v.title) === i);
+            if (query) {
+                const q = query.toLowerCase();
+                filtered = filtered.filter(res => res.title.toLowerCase().includes(q) || res.desc.toLowerCase().includes(q));
+            }
+            return filtered;
+        }
+
+        function renderCards(filter = 'all', query = '') {
+            const filteredResources = getFilteredResources(filter, query);
+            grid.innerHTML = '';
+            resourceCount.textContent = `${filteredResources.length} مورد`;
+
+            if (filteredResources.length === 0) {
+                const msg = filter === 'favorites'
+                    ? 'لم تضف أي موقع للمفضلة بعد! اضغط ❤️ على أي كارت لإضافته.'
+                    : `لم يتم العثور على نتائج${query ? ' لـ "' + query + '"' : ''}`;
+                grid.innerHTML = `<div class="empty-state"><div class="emoji">${filter === 'favorites' ? '💔' : '😕'}</div><p>${msg}</p></div>`;
+                return;
+            }
+
+            filteredResources.forEach((res, index) => {
+                const delay = index * 0.04;
+                const isFav = favorites.includes(res.title);
+                const card = document.createElement('div');
+                let cardClasses = 'card';
+                if (res.isBook) cardClasses += ' book-card';
+                if (filter === 'top5' || (filter === 'all' && res.isTop5)) cardClasses += ' top5-card';
+                card.className = cardClasses;
+                card.style.animationDelay = `${delay}s`;
+
+                const advancedBadge = res.isAdvanced ? `<span class="badge-advanced">متقدم</span>` : '';
+                card.innerHTML = `
+                    <span class="external-arrow">↗</span>
+                    <div class="card-header">
+                        <span class="card-emoji">${res.emoji}</span>
+                        <button class="fav-btn-card ${isFav ? 'is-fav' : ''}" data-title="${res.title}" aria-label="${isFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}">${isFav ? '❤️' : '🤍'}</button>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${res.title} ${advancedBadge}</h3>
+                        <p class="card-desc">${res.desc}</p>
+                    </div>`;
+
+                card.querySelector('.fav-btn-card').addEventListener('click', (e) => {
+                    e.stopPropagation(); e.preventDefault();
+                    toggleFav(res.title);
+                });
+
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.fav-btn-card')) return;
+                    trackVisit(res.title);
+                    window.open(res.link, '_blank', 'noopener,noreferrer');
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== FILTERS =====
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                currentFilter = btn.getAttribute('data-filter');
+                renderCards(currentFilter, searchInput.value.trim());
+            });
+        });
+
+        // ===== SEARCH =====
+        let searchTimeout;
+        searchInput.addEventListener('input', () => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                renderCards(currentFilter, searchInput.value.trim());
+            }, 200);
+        });
+
+        // ===== SCROLL =====
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 400);
+            filtersWrapper.classList.toggle('scrolled', window.scrollY > 10);
+        }, { passive: true });
+
+        backToTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        // ===== LEVEL CARDS CLICK =====
+        document.querySelectorAll('.level-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.querySelectorAll('.level-items').forEach(ul => {
+                    ul.style.display = ul.style.display === 'none' ? 'block' : (ul.style.display === 'block' ? 'none' : 'block');
+                });
+            });
+        });
+
+        // ===== INIT =====
+        renderCards();
+    </script>
+</body>
+</html>
